@@ -27,6 +27,7 @@ bin/
 
 ### VS Code ###
 .vscode/
+favorite.json
 
 ### Mac OS ###
 .DS_Store
