@@ -23,7 +23,9 @@ public class OmdbService {
     private final String apiKey;
     private final HttpClient client = HttpClient.newHttpClient();
     private final Gson gson = new GsonBuilder()
-            .setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).create();
+            .setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE)
+            .setPrettyPrinting()
+            .create();
 
     public OmdbService() {
         apiKey = System.getenv("OMDB_API_KEY");
@@ -48,6 +50,10 @@ public class OmdbService {
     private Titulo jsonParaTitulo(String json) {
         TituloOMDB tituloOMDB = gson.fromJson(json, TituloOMDB.class);
         return new Titulo(tituloOMDB);
+    }
+
+    private String tituloParaJson(Titulo titulo) {
+        return gson.toJson(titulo);
     }
 
     private void validateResponse(HttpResponse<String> response){
