@@ -2,11 +2,12 @@ package br.com.alura.screenmatch.modelos;
 
 import com.google.gson.annotations.SerializedName;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class Titulo implements Comparable<Titulo>{
 
-    @SerializedName("Title")
     private String nome;
-    @SerializedName("Year")
     private Integer anoDeLancamento;
     private boolean incluidoNoPlano;
     private double somaDasAvaliacoes;
@@ -19,13 +20,22 @@ public class Titulo implements Comparable<Titulo>{
     }
 
     public Titulo(TituloOMDB tituloOMDB) {
-        try {
-            this.nome = tituloOMDB.title();
-            this.anoDeLancamento = Integer.valueOf(tituloOMDB.year());
-            this.duracaoEmMinutos = Integer.valueOf(tituloOMDB.runtime().substring(0, 2));
-        } catch (NumberFormatException e) {
-            System.out.println("Formato de ano inválido: " + tituloOMDB.year());
+        this.nome = tituloOMDB.title();
+
+        Pattern pattern = Pattern.compile("\\d{4}");
+        Matcher matcher = pattern.matcher(tituloOMDB.year());
+
+        if (matcher.find()) {
+            this.anoDeLancamento = Integer.valueOf(matcher.group());
+        } else {
             this.anoDeLancamento = null;
+        }
+
+        pattern = Pattern.compile("\\d[1-3]");
+        matcher = pattern.matcher(tituloOMDB.runtime());
+
+        if (matcher.find()) {
+            this.duracaoEmMinutos = Integer.parseInt(matcher.group());
         }
     }
 
