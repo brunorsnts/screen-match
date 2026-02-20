@@ -53,7 +53,7 @@ public class OmdbService {
     private void validateResponse(HttpResponse<String> response){
         int statusCode = response.statusCode();
         if (statusCode != 200) {
-            throw new ApiException(statusCode, "Falha na chamada OMDb. HTTP " + statusCode);
+            throw new ApiException("Falha na chamada OMDb. HTTP " + statusCode);
         }
 
         JsonObject obj = gson.fromJson(response.body(), JsonObject.class);

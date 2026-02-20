@@ -7,7 +7,7 @@ public class Titulo implements Comparable<Titulo>{
     @SerializedName("Title")
     private String nome;
     @SerializedName("Year")
-    private int anoDeLancamento;
+    private Integer anoDeLancamento;
     private boolean incluidoNoPlano;
     private double somaDasAvaliacoes;
     private int totalDeAvaliacoes;
@@ -19,9 +19,14 @@ public class Titulo implements Comparable<Titulo>{
     }
 
     public Titulo(TituloOMDB tituloOMDB) {
-        this.nome = tituloOMDB.title();
-        this.anoDeLancamento = Integer.valueOf(tituloOMDB.year());
-        this.duracaoEmMinutos = Integer.valueOf(tituloOMDB.runtime().substring(0, 2));
+        try {
+            this.nome = tituloOMDB.title();
+            this.anoDeLancamento = Integer.valueOf(tituloOMDB.year());
+            this.duracaoEmMinutos = Integer.valueOf(tituloOMDB.runtime().substring(0, 2));
+        } catch (NumberFormatException e) {
+            System.out.println("Formato de ano inválido: " + tituloOMDB.year());
+            this.anoDeLancamento = null;
+        }
     }
 
     public String getNome() {
